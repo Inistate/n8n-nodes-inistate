@@ -78,7 +78,7 @@ test('Get resolves a selected document ID before an API-key entry request', asyn
 	const context = createContext(
 		[{ ...workspaceAndModule, operation: 'get', entryId: 'N8N-TEST00001' }],
 		(options) => {
-			if (options.url.endsWith('/api/mcp/list')) {
+			if (options.url.endsWith('/v1/list')) {
 				return { list: [entry] };
 			}
 			return entry;
@@ -92,7 +92,7 @@ test('Get resolves a selected document ID before an API-key entry request', asyn
 		[
 			{
 				credentialName: 'inistateApi',
-				url: 'https://api.inistate.com/api/mcp/list',
+				url: 'https://api.inistate.com/v1/list',
 				body: {
 					module: '9101',
 					search: 'N8N-TEST00001',
@@ -102,7 +102,7 @@ test('Get resolves a selected document ID before an API-key entry request', asyn
 			},
 			{
 				credentialName: 'inistateApi',
-				url: 'https://api.inistate.com/api/mcp/entry',
+				url: 'https://api.inistate.com/v1/entry',
 				body: { module: '9101', entryId: 806548 },
 			},
 		],
@@ -122,7 +122,7 @@ test('Get sends a selected numeric Entry ID directly for an API-key request', as
 			},
 		],
 		(options) => {
-			if (options.url.endsWith('/api/mcp/list')) {
+			if (options.url.endsWith('/v1/list')) {
 				throw new Error('A selected Entry ID must not trigger document-ID resolution');
 			}
 			return entry;
@@ -136,7 +136,7 @@ test('Get sends a selected numeric Entry ID directly for an API-key request', as
 		[
 			{
 				credentialName: 'inistateApi',
-				url: 'https://api.inistate.com/api/mcp/entry',
+				url: 'https://api.inistate.com/v1/entry',
 				body: { module: '9101', entryId: '806548' },
 			},
 		],
@@ -426,11 +426,11 @@ test('Get History pages the audit trail and emits one item per record', async ()
 		context.requests.map(({ url, body }) => ({ url, body })),
 		[
 			{
-				url: 'https://api.inistate.com/api/mcp/history',
+				url: 'https://api.inistate.com/v1/history',
 				body: { module: '9101', entryId: '806548', page: 0 },
 			},
 			{
-				url: 'https://api.inistate.com/api/mcp/history',
+				url: 'https://api.inistate.com/v1/history',
 				body: { module: '9101', entryId: '806548', page: 1 },
 			},
 		],
@@ -478,7 +478,7 @@ test('Get History resolves a selected document ID before an API-key history requ
 			},
 		],
 		(options) => {
-			if (options.url.endsWith('/api/mcp/list')) {
+			if (options.url.endsWith('/v1/list')) {
 				return { list: [{ entryId: 806548, documentId: 'N8N-TEST00001' }] };
 			}
 			return { hasMore: false, histories: [{ id: 'history-1' }] };
@@ -492,7 +492,7 @@ test('Get History resolves a selected document ID before an API-key history requ
 		[
 			{
 				credentialName: 'inistateApi',
-				url: 'https://api.inistate.com/api/mcp/list',
+				url: 'https://api.inistate.com/v1/list',
 				body: {
 					module: '9101',
 					search: 'N8N-TEST00001',
@@ -502,7 +502,7 @@ test('Get History resolves a selected document ID before an API-key history requ
 			},
 			{
 				credentialName: 'inistateApi',
-				url: 'https://api.inistate.com/api/mcp/history',
+				url: 'https://api.inistate.com/v1/history',
 				body: { module: '9101', entryId: 806548, page: 0 },
 			},
 		],
@@ -643,7 +643,7 @@ test('Get Form describes an activity and only sends an entry when one is given',
 			},
 		],
 		(options) => {
-			if (options.url.endsWith('/api/mcp/list')) {
+			if (options.url.endsWith('/v1/list')) {
 				return { list: [{ entryId: 806548, documentId: 'N8N-TEST00001' }] };
 			}
 			return form;
@@ -656,7 +656,7 @@ test('Get Form describes an activity and only sends an entry when one is given',
 		context.requests.map(({ url, body }) => ({ url, body })),
 		[
 			{
-				url: 'https://api.inistate.com/api/mcp/list',
+				url: 'https://api.inistate.com/v1/list',
 				body: {
 					module: '9101',
 					search: 'N8N-TEST00001',
@@ -665,11 +665,11 @@ test('Get Form describes an activity and only sends an entry when one is given',
 				},
 			},
 			{
-				url: 'https://api.inistate.com/api/mcp/form',
+				url: 'https://api.inistate.com/v1/form',
 				body: { module: '9101', activity: 'approve', entryId: 806548 },
 			},
 			{
-				url: 'https://api.inistate.com/api/mcp/form',
+				url: 'https://api.inistate.com/v1/form',
 				body: { module: '9101', activity: 'create' },
 			},
 		],
@@ -693,7 +693,7 @@ test('Get Form sends a selected numeric Entry ID directly for an API-key request
 			},
 		],
 		(options) => {
-			if (options.url.endsWith('/api/mcp/list')) {
+			if (options.url.endsWith('/v1/list')) {
 				throw new Error('A selected Entry ID must not trigger document-ID resolution');
 			}
 			return form;
@@ -707,7 +707,7 @@ test('Get Form sends a selected numeric Entry ID directly for an API-key request
 		[
 			{
 				credentialName: 'inistateApi',
-				url: 'https://api.inistate.com/api/mcp/form',
+				url: 'https://api.inistate.com/v1/form',
 				body: { module: '9101', activity: 'approve', entryId: '806548' },
 			},
 		],
@@ -824,7 +824,7 @@ test('read requests do not claim an n8n write medium', async () => {
 	const context = createContext(
 		[{ ...workspaceAndModule, operation: 'get', entryId: 'N8N-TEST00001' }],
 		(options) =>
-			options.url.endsWith('/api/mcp/list')
+			options.url.endsWith('/v1/list')
 				? { list: [{ entryId: 806548, documentId: 'N8N-TEST00001' }] }
 				: {},
 	);
@@ -939,4 +939,18 @@ test('offers the module listings and states as list filter choices', async () =>
 	assert.deepEqual(await loadOptions.getStates.call(context), [
 		{ name: 'Pending Approval', value: 'Pending Approval' },
 	]);
+});
+
+// SS06598: /api/mcp is the AI channel (masked and No-AI fields for every caller); /v1 answers real values. The API-key
+// credential reads through /v1 as OAuth2 does; its writes keep /api/activity, which never masked.
+test("API-key reads go to /v1, writes and every other route stay as they are", () => {
+	const { toV1Read } = require("../dist/nodes/shared/api/InistateApiKeyAdapter.js");
+	for (const route of ["entry", "list", "history", "form"]) {
+		const options = { method: "POST", url: `/api/mcp/${route}`, body: { module: "9101" }, headers: { wsId: "9001" } };
+		assert.deepEqual(toV1Read(options), { ...options, url: `/v1/${route}` });
+	}
+	for (const url of ["/api/activity/", "/api/mcp/download/x", "/api/Workspace", "/v1/list"]) {
+		const options = { method: "POST", url };
+		assert.equal(toV1Read(options), options, url);
+	}
 });

@@ -4,6 +4,13 @@ All notable changes are recorded here. This project follows Semantic Versioning.
 
 ## [Unreleased]
 
+### Fixed
+
+- API-key credential reads (Get, Get Many, Get History, Get Form, and the selectors) now go to `/v1`, as the
+  OAuth2 credential's do, so fields set to "Mask for AI" or "No AI access" come back with their real values
+  within the key owner's rights. `/api/mcp` is Inistate's AI channel and masks them for every caller (SS06598).
+  Writes are unchanged.
+
 ### Added
 
 - Table fields (line items) on Create, Update, and Perform Activity, with API-key and OAuth

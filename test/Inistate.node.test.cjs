@@ -428,7 +428,7 @@ test('API-key Perform Activity preserves current read-only form values', async (
 		helpers: {
 			async httpRequestWithAuthentication(credentialName, options) {
 				requests.push({ credentialName, options });
-				if (options.url.endsWith('/api/mcp/list')) {
+				if (options.url.endsWith('/v1/list')) {
 					return { list: [{ entryId: 10280259, documentId: 'TSK00058' }] };
 				}
 				if (options.url.endsWith('/api/Activity/Form')) {
@@ -467,7 +467,7 @@ test('API-key Perform Activity preserves current read-only form values', async (
 	assert.deepEqual(
 		requests.map(({ options }) => options.url),
 		[
-			'https://api.inistate.com/api/mcp/list',
+			'https://api.inistate.com/v1/list',
 			'https://api.inistate.com/api/Activity/Form',
 			'https://api.inistate.com/api/activity/',
 		],
