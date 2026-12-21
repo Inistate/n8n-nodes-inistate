@@ -33,8 +33,9 @@ For internal testing, turn on **Use Custom Server** and enter the other server's
 `https://api.example.com`). Both must start with `https://`. n8n discovers the sign-in and the
 resource from the MCP URL, and every node request goes to the API Base URL. Turn the option on
 before you select **Connect my account**; to move a connected credential to another server, change
-the URLs, turn **Register New OAuth Client** back on, and connect again. With the option off, the
-credential always uses production, whatever URLs were entered earlier.
+the URLs, turn **Register New OAuth Client** back on, and connect again. With the option off, node
+requests always go to production. To move a credential back to production, clear both URL fields
+before you turn the option off, then reconnect, so n8n doesn't sign in against the old server.
 
 Unlike the API-key Base URL, this option can't be limited to internal usernames, because n8n
 doesn't know the account until after sign-in.

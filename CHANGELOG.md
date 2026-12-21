@@ -15,7 +15,7 @@ All notable changes are recorded here. This project follows Semantic Versioning.
 
 - **Use Custom Server** on the OAuth2 credential: when on, it shows an editable MCP Server URL and API
   Base URL, so OAuth2 can connect to an Inistate server other than production, as the API-key Base
-  URL already can. Off by default; with it off the credential always uses production.
+  URL already can. Off by default; with it off, node requests always go to production.
 - Table fields (line items) on Create, Update, and Perform Activity, with API-key and OAuth
   credentials. A table appears as one field of JSON rows whose label lists its columns; rows are
   matched to columns by display name or field name, read envelopes are unwrapped, numbers and
