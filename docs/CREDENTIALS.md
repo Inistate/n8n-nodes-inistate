@@ -26,6 +26,19 @@ webhook endpoint is currently defined in the supplied backend endpoint list. Ref
 loading also still depends on `/api/activity/formselection`. Those two flows require either bearer
 token support on the legacy routes or corresponding scoped `/v1` backend endpoints.
 
+## Connect OAuth2 to another Inistate server
+
+For internal testing, turn on **Use Custom Server** and enter the other server's **MCP Server URL**
+(for example `https://mcp.example.com/mcp`) and **API Base URL** (for example
+`https://api.example.com`). Both must start with `https://`. n8n discovers the sign-in and the
+resource from the MCP URL, and every node request goes to the API Base URL. Turn the option on
+before you select **Connect my account**; to move a connected credential to another server, change
+the URLs, turn **Register New OAuth Client** back on, and connect again. With the option off, the
+credential always uses production, whatever URLs were entered earlier.
+
+Unlike the API-key Base URL, this option can't be limited to internal usernames, because n8n
+doesn't know the account until after sign-in.
+
 ## OAuth callback URL
 
 n8n Cloud manages its public HTTPS URL automatically. No deployment setting is required.

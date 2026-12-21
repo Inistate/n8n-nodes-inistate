@@ -100,10 +100,63 @@ test('configures retry-safe MCP dynamic client registration for OAuth2', () => {
 	assert.equal(properties.clientSecret.type, 'hidden');
 	assert.equal(properties.clientSecret.typeOptions.password, true);
 	assert.equal(properties.clientSecret.required, false);
-	assert.equal(properties.serverUrl.default, 'https://mcp.inistate.com/mcp');
-	assert.equal(properties.resourceUrl.default, 'https://mcp.inistate.com/mcp');
-	assert.equal(properties.baseUrl.default, 'https://api.inistate.com');
+	const production = (name) =>
+		credential.properties.find(
+			(property) =>
+				property.name === name && property.displayOptions?.show?.customServer?.[0] === false,
+		);
+	assert.equal(production('serverUrl').type, 'hidden');
+	assert.equal(production('serverUrl').default, 'https://mcp.inistate.com/mcp');
+	assert.equal(production('resourceUrl').default, 'https://mcp.inistate.com/mcp');
+	assert.equal(production('baseUrl').default, 'https://api.inistate.com');
 	assert.equal(credential.test.request.url, '/v1/whoami');
+});
+
+test('OAuth2 credential can point at a custom server only when Use Custom Server is on', () => {
+	const credential = new InistateOAuth2Api();
+	const toggle = credential.properties.find((property) => property.name === 'customServer');
+	assert.equal(toggle.type, 'boolean');
+	assert.equal(toggle.default, false);
+
+	const custom = (name) =>
+		credential.properties.find(
+			(property) =>
+				property.name === name && property.displayOptions?.show?.customServer?.[0] === true,
+		);
+	for (const name of ['serverUrl', 'baseUrl']) {
+		assert.equal(custom(name).type, 'string');
+		assert.equal(custom(name).required, true);
+		assert.equal(custom(name).default, '');
+	}
+	// Resource URL is left out for a custom server, so n8n discovers it from the MCP URL.
+	assert.equal(custom('resourceUrl'), undefined);
+	assert.match(credential.test.request.baseURL, /customServer/);
+	assert.match(credential.test.request.baseURL, /api\.inistate\.com/);
+});
+
+test('OAuth2 requests use the custom API base URL only while Use Custom Server is on', async () => {
+	for (const [customServer, expected] of [
+		[true, INTERNAL_HOST],
+		[false, 'https://api.inistate.com'],
+	]) {
+		let requestedUrl;
+		const context = {
+			getNode: () => ({
+				name: 'Inistate',
+				type: 'n8n-nodes-inistate.inistate',
+				parameters: { authentication: 'oAuth2' },
+			}),
+			getCredentials: async () => ({ customServer, baseUrl: `${INTERNAL_HOST}/` }),
+			helpers: {
+				httpRequestWithAuthentication: async (_credentialName, options) => {
+					requestedUrl = options.url;
+					return {};
+				},
+			},
+		};
+		await inistateApiRequest(context, { method: 'GET', url: '/v1/whoami' });
+		assert.equal(requestedUrl, `${expected}/v1/whoami`);
+	}
 });
 
 test('routes OAuth2 workspace discovery through the scoped v1 API', async () => {
