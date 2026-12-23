@@ -137,7 +137,7 @@ export function entryIdProperty(
 }
 
 export function entryIdentifierTypeProperty(
-	operation: Extract<InistateReadOperation, 'get' | 'getForm' | 'getHistory'>,
+	operation: Extract<InistateReadOperation, 'get' | 'getDocument' | 'getForm' | 'getHistory'>,
 ): INodeProperties {
 	return {
 		displayName: 'Identifier Type',

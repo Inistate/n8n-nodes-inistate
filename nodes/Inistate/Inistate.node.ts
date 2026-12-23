@@ -96,8 +96,8 @@ export class Inistate implements INodeType {
 				// A read operation can answer with any number of records, so one input item
 				// may fan out to many output items or to none at all.
 				const results = await executeEntryAction(this, operation, itemIndex, workspaceId, moduleId);
-				for (const json of results) {
-					returnData.push({ json, pairedItem: { item: itemIndex } });
+				for (const result of results) {
+					returnData.push({ ...result, pairedItem: { item: itemIndex } });
 				}
 			} catch (error) {
 				if (this.continueOnFail()) {

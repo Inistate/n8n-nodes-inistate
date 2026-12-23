@@ -19,7 +19,7 @@ export const MAX_LIST_PAGE_SIZE = 500;
 /** `POST /api/mcp/history` pages at a fixed server-side size and reports `hasMore`. */
 export const HISTORY_PAGE_SIZE = 50;
 
-export type InistateReadOperation = 'get' | 'getAll' | 'getForm' | 'getHistory';
+export type InistateReadOperation = 'get' | 'getAll' | 'getDocument' | 'getForm' | 'getHistory';
 
 export type InistateNodeOperation = InistateOperation | InistateReadOperation;
 

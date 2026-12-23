@@ -4,6 +4,11 @@ All notable changes are recorded here. This project follows Semantic Versioning.
 
 ## [Unreleased]
 
+### Added
+
+- Get Document retrieves a printable entry as a temporary link or n8n binary file, with
+  per-item layout, format and time zone selection for API key and OAuth2 credentials.
+
 ### Fixed
 
 - API-key credential reads (Get, Get Many, Get History, Get Form, and the selectors) now go to `/v1`, as the

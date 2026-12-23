@@ -261,6 +261,13 @@ export class InistateOAuthAdapter implements InistateRequestAdapter {
 		options: IHttpRequestOptions,
 		requestConfig: InistateRequestConfig,
 	): Promise<IHttpRequestOptions> {
+		if (options.url === '/v1/document') {
+			return await this.adaptNamedModuleRequest(
+				options,
+				isRecord(options.body) ? options.body : {},
+				options.url,
+			);
+		}
 		if (options.url === '/api/Workspace') {
 			return { ...options, url: '/v1/workspaces' };
 		}

@@ -18,6 +18,9 @@ const {
 } = require('../dist/nodes/Inistate/actions/entry/performActivity.operation.js');
 const { getEntryAction } = require('../dist/nodes/Inistate/actions/entry/get.operation.js');
 const { getAllEntriesAction } = require('../dist/nodes/Inistate/actions/entry/getAll.operation.js');
+const {
+	getDocumentAction,
+} = require('../dist/nodes/Inistate/actions/entry/getDocument.operation.js');
 const { getFormAction } = require('../dist/nodes/Inistate/actions/entry/getForm.operation.js');
 const {
 	getHistoryAction,
@@ -31,7 +34,7 @@ const { entryCreatedEvent } = require('../dist/nodes/InistateTrigger/events/entr
 const { entryUpdatedEvent } = require('../dist/nodes/InistateTrigger/events/entryUpdated.event.js');
 const { stateChangedEvent } = require('../dist/nodes/InistateTrigger/events/stateChanged.event.js');
 
-test('advertises exactly the eleven action modules registered by the action node', () => {
+test('advertises exactly the twelve action modules registered by the action node', () => {
 	// Declaration order here is the write modules followed by the read modules; the
 	// operation dropdown is sorted by display name, which is asserted separately.
 	const definitions = [
@@ -44,6 +47,7 @@ test('advertises exactly the eleven action modules registered by the action node
 		updateEntryAction,
 		getEntryAction,
 		getAllEntriesAction,
+		getDocumentAction,
 		getFormAction,
 		getHistoryAction,
 	];
@@ -63,6 +67,7 @@ test('advertises exactly the eleven action modules registered by the action node
 			'update',
 			'get',
 			'getAll',
+			'getDocument',
 			'getForm',
 			'getHistory',
 		],
@@ -76,6 +81,7 @@ test('advertises exactly the eleven action modules registered by the action node
 			'delete',
 			'duplicate',
 			'get',
+			'getDocument',
 			'getForm',
 			'getHistory',
 			'getAll',
@@ -102,6 +108,15 @@ test('advertises exactly the eleven action modules registered by the action node
 		duplicate: ['documentId'],
 		get: ['entryIdentifierType', 'entryId'],
 		getAll: ['listing', 'returnAll', 'limit', 'options'],
+		getDocument: [
+			'entryIdentifierType',
+			'entryId',
+			'document',
+			'documentOutput',
+			'documentFormat',
+			'binaryPropertyName',
+			'documentTimeZone',
+		],
 		getForm: ['formActivity', 'entryIdentifierType', 'formEntryId'],
 		getHistory: ['entryIdentifierType', 'entryId', 'returnAll', 'limit'],
 		performActivity: ['documentId', 'activityId', 'performActivityTableFieldsNotice', 'fields'],
@@ -118,7 +133,7 @@ test('advertises exactly the eleven action modules registered by the action node
 	const identifierTypeProperties = new Inistate().description.properties.filter(
 		(property) => property.name === 'entryIdentifierType',
 	);
-	assert.equal(identifierTypeProperties.length, 3);
+	assert.equal(identifierTypeProperties.length, 4);
 	for (const property of identifierTypeProperties) {
 		assert.deepEqual(
 			property.options.map(({ name, value }) => ({ name, value })),

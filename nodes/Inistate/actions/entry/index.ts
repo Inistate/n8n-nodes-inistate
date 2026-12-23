@@ -1,4 +1,9 @@
-import type { IDataObject, IExecuteFunctions, IHttpRequestOptions } from 'n8n-workflow';
+import type {
+	INodeExecutionData,
+	IDataObject,
+	IExecuteFunctions,
+	IHttpRequestOptions,
+} from 'n8n-workflow';
 
 import { inistateApiRequest } from '../../../shared/GenericFunctions';
 import {
@@ -18,6 +23,7 @@ import { deleteEntryAction } from './delete.operation';
 import { duplicateEntryAction } from './duplicate.operation';
 import { getEntryAction } from './get.operation';
 import { getAllEntriesAction } from './getAll.operation';
+import { getDocumentAction } from './getDocument.operation';
 import { getFormAction } from './getForm.operation';
 import { getHistoryAction } from './getHistory.operation';
 import { performActivityAction } from './performActivity.operation';
@@ -36,6 +42,7 @@ export const entryActions = [
 export const entryReadActions = [
 	getEntryAction,
 	getAllEntriesAction,
+	getDocumentAction,
 	getFormAction,
 	getHistoryAction,
 ];
@@ -61,10 +68,15 @@ export async function executeEntryAction(
 	itemIndex: number,
 	workspaceId: string,
 	moduleId: string,
-): Promise<IDataObject[]> {
+): Promise<INodeExecutionData[]> {
 	const readAction = readActionsByOperation.get(operation as InistateReadOperation);
 	if (readAction) {
-		return await readAction.execute.call(context, { itemIndex, moduleId, workspaceId });
+		const input = { itemIndex, moduleId, workspaceId };
+		if ('executeDocument' in readAction) {
+			return [await readAction.executeDocument.call(context, input)];
+		}
+		const rows = await readAction.execute.call(context, input);
+		return rows.map((json) => ({ json }));
 	}
 
 	const action = actionsByOperation.get(operation as InistateOperation);
@@ -81,7 +93,12 @@ export async function executeEntryAction(
 	};
 
 	return [
-		normalizeActionResponse(action.operation, await inistateApiRequest(context, requestOptions)),
+		{
+			json: normalizeActionResponse(
+				action.operation,
+				await inistateApiRequest(context, requestOptions),
+			),
+		},
 	];
 }
 

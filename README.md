@@ -48,6 +48,7 @@ All actions operate on an entry in the selected workspace and module.
 | Operation | What it does | Additional input |
 | --- | --- | --- |
 | Get | Reads one entry with its current state and the activities that are legal from it | Entry ID |
+| Get Document | Retrieves a printable document as a link or binary file | Document ID or entry ID, optional print layout and format |
 | Get Many | Queries entries in a module or listing | Listing, limit, and optional filters |
 | Get History | Reads the audit trail of an entry: activities, state changes, and comments | Entry ID and limit |
 | Get Form | Describes the fields, types, options, and defaults an activity expects | Activity and optional entry ID |
@@ -68,6 +69,26 @@ is supported.
 
 Read operations accept either identifier: the document ID (`N8N-TEST00001`) or the numeric entry
 ID that trigger payloads carry as `header.id`. Write operations still require the document ID.
+
+**Get Document** calls `POST /v1/document` with the selected credential. Use **Document ID**
+for the business number (for example, `QT-000002`) or **Entry ID** for the numeric record ID.
+**Document Layout** selects a print design by name or ID. Leave it blank for a single layout.
+Available formats depend on the layout. An empty time zone uses the workspace default.
+
+- **Automatic** accepts the server's default delivery, including file-only designs.
+- **File** puts the attachment in `binary.data` by default. Use **Put Output File in Field**
+  to change the field name. File output excludes the signed link and base64 from JSON.
+- **Link** returns `link` and the server's `expiresAt` when supplied. Treat links as confidential.
+  Anyone with access to execution history may see them.
+
+To print several entries, connect **Get Many** to **Get Document** and use
+`{{ $json.documentId }}` as the entry identifier. For multiple layouts, supply one item per
+entry and layout with a layout expression. Each item produces a separate result in input order.
+Enable **On Error → Continue** to handle a failed item and keep processing the batch.
+
+Print permissions and redaction depend on the server and layout. The node passes through
+rendered files unchanged. Verify the printed content under the intended account before
+sharing it or using it with an AI tool. Do not assume MCP field masking applies to a v1 print.
 
 **Get** and **Get Form** each return one item. Their `availableActivities` object reports what the
 entry currently permits:
