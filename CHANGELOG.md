@@ -4,10 +4,14 @@ All notable changes are recorded here. This project follows Semantic Versioning.
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-24
+
 ### Added
 
 - Get Document retrieves a printable entry as a temporary link or n8n binary file, with
   per-item layout, format and time zone selection for API key and OAuth2 credentials.
+
+## [0.4.1] - 2026-12-02
 
 ### Fixed
 
@@ -15,6 +19,8 @@ All notable changes are recorded here. This project follows Semantic Versioning.
   OAuth2 credential's do, so fields set to "Mask for AI" or "No AI access" come back with their real values
   within the key owner's rights. `/api/mcp` is Inistate's AI channel and masks them for every caller (SS06598).
   Writes are unchanged.
+
+## Earlier changes through 0.4.0
 
 ### Added
 
